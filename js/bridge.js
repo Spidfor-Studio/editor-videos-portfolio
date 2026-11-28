@@ -71,8 +71,39 @@
     window.dispatchEvent(new CustomEvent('section-change', { detail: id || 'inicio' }));
   }
 
+  var bridgeToken = 0;
+  var bridgeTimers = [];
+
+  function clearBridgeTimers() {
+    bridgeTimers.forEach(function (id) { clearTimeout(id); });
+    bridgeTimers = [];
+  }
+
+  function cancelBridge() {
+    bridgeToken += 1;
+    clearBridgeTimers();
+    var ghosts = document.querySelectorAll('.bridge-ghost');
+    for (var i = 0; i < ghosts.length; i++) {
+      if (ghosts[i].parentNode) ghosts[i].parentNode.removeChild(ghosts[i]);
+    }
+    document.body.classList.remove('bridging');
+    root.classList.remove('opening', 'move-in');
+    resetCopy();
+    if (btn) btn.style.visibility = '';
+    if (hero) hero.style.zIndex = '';
+    var liveTitle = sitio.querySelector('.projects-head h2');
+    var liveHint = sitio.querySelector('.projects-hint');
+    if (liveTitle) {
+      liveTitle.classList.remove('assembling', 'assemble');
+      liveTitle.style.transition = '';
+      liveTitle.style.opacity = '';
+    }
+    if (liveHint) liveHint.classList.remove('assembling', 'assemble');
+  }
+
   function showHero() {
-    if (!root.classList.contains('entered') && !root.classList.contains('opening')) return;
+    if (!root.classList.contains('entered') && !root.classList.contains('opening') && !document.body.classList.contains('bridging')) return;
+    cancelBridge();
     resetCopy();
     document.body.classList.remove('bridging');
     root.classList.remove('entered', 'opening', 'move-in');
@@ -86,8 +117,13 @@
 
   function openProjects(thenId, fromPop) {
     thenId = thenId || 'proyectos';
+    var animating = document.body.classList.contains('bridging') || root.classList.contains('opening');
+    if (animating && thenId === 'proyectos' && !fromPop) {
+      tellDock('proyectos');
+      return;
+    }
+    if (animating) cancelBridge();
     tellDock(thenId);
-    if (document.body.classList.contains('bridging') && !fromPop) return;
     if (!fromPop) pushSite(thenId);
 
     if (root.classList.contains('entered')) {
@@ -156,8 +192,10 @@
     void ghost.offsetWidth;
 
     var move = '1.7s cubic-bezier(.77,0,.18,1)';
+    var token = bridgeToken;
     requestAnimationFrame(function () {
       requestAnimationFrame(function () {
+      if (token !== bridgeToken) return;
       root.classList.add('move-in');
       copyEls().forEach(function (el) {
         el.style.transition = 'transform ' + move;
@@ -183,7 +221,8 @@
       });
     });
 
-    setTimeout(function () {
+    bridgeTimers.push(setTimeout(function () {
+      if (token !== bridgeToken) return;
       if (title) {
         title.classList.remove('assembling', 'assemble');
         title.style.transition = 'none';
@@ -202,9 +241,10 @@
         if (dest) sitio.scrollTop = dest.offsetTop;
       }
       tellDock(thenId);
-    }, 1700);
+    }, 1700));
 
-    setTimeout(function () {
+    bridgeTimers.push(setTimeout(function () {
+      if (token !== bridgeToken) return;
       document.body.classList.remove('bridging');
       root.classList.remove('move-in');
       resetCopy();
@@ -212,7 +252,7 @@
       if (ghost.parentNode) ghost.parentNode.removeChild(ghost);
       if (hint) hint.classList.remove('assembling', 'assemble');
       if (title) title.classList.remove('assembling', 'assemble');
-    }, 2300);
+    }, 2300));
   }
 
   document.addEventListener('click', function (e) {
