@@ -4,7 +4,7 @@
     '#proyectos .slide-media{cursor:pointer}',
     '.video-lightbox{position:fixed;inset:0;z-index:400;background:transparent}',
     '.video-lightbox[hidden]{display:none}',
-    '.video-vignette{position:fixed;z-index:0;width:170vmax;height:170vmax;border-radius:50%;pointer-events:none;opacity:0;background:radial-gradient(circle,rgba(0,0,0,.78) 0%,rgba(0,0,0,.62) 14%,rgba(0,0,0,.34) 30%,rgba(0,0,0,.12) 46%,transparent 66%)}',
+    '.video-vignette{position:fixed;z-index:0;border-radius:50%;pointer-events:none;opacity:0;background:radial-gradient(circle,rgba(0,0,0,.94) 0%,rgba(0,0,0,.9) 12%,rgba(0,0,0,.7) 22%,rgba(0,0,0,.4) 34%,rgba(0,0,0,.14) 46%,transparent 60%)}',
     '.video-lightbox-frame{position:fixed;z-index:1;margin:0;border-radius:16px;overflow:hidden;background:transparent;box-shadow:0 24px 70px rgba(0,0,0,.28)}',
     '.video-lightbox-player{width:100%;height:100%;object-fit:cover;background:transparent;display:block}',
     '.video-lightbox-frame::after{content:"";position:absolute;inset:0;z-index:2;border-radius:inherit;padding:1px;background:linear-gradient(155deg,rgba(255,255,255,.75),rgba(255,255,255,.1) 36%,rgba(255,255,255,.04) 64%,rgba(255,255,255,.4));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude;pointer-events:none}',
@@ -41,7 +41,10 @@
     frame.style.top = box.top + 'px';
     frame.style.width = box.width + 'px';
     frame.style.height = box.height + 'px';
-    vignette.style.transition = animate ? 'left ' + move + ', top ' + move + ', transform ' + move + ', opacity ' + move : 'none';
+    vignette.style.transition = animate ? 'left ' + move + ', top ' + move + ', width ' + move + ', height ' + move + ', transform ' + move + ', opacity ' + move : 'none';
+    var reach = Math.max(window.innerWidth, window.innerHeight) * 2.4;
+    vignette.style.width = reach + 'px';
+    vignette.style.height = reach + 'px';
     vignette.style.left = (box.left + box.width / 2) + 'px';
     vignette.style.top = (box.top + box.height / 2) + 'px';
     vignette.style.transform = 'translate(-50%, -50%) scale(' + (expanded ? '1' : '.18') + ')';
