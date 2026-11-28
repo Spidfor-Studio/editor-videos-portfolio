@@ -4,10 +4,11 @@
     '#proyectos .slide-media{cursor:pointer}',
     '.video-lightbox{position:fixed;inset:0;z-index:400;background:transparent}',
     '.video-lightbox[hidden]{display:none}',
-    '.video-lightbox-frame{position:fixed;margin:0;border-radius:16px;overflow:hidden;background:transparent;box-shadow:0 24px 70px rgba(0,0,0,.28)}',
+    '.video-vignette{position:fixed;z-index:0;width:170vmax;height:170vmax;border-radius:50%;pointer-events:none;opacity:0;background:radial-gradient(circle,rgba(0,0,0,.78) 0%,rgba(0,0,0,.62) 14%,rgba(0,0,0,.34) 30%,rgba(0,0,0,.12) 46%,transparent 66%)}',
+    '.video-lightbox-frame{position:fixed;z-index:1;margin:0;border-radius:16px;overflow:hidden;background:transparent;box-shadow:0 24px 70px rgba(0,0,0,.28)}',
     '.video-lightbox-player{width:100%;height:100%;object-fit:cover;background:transparent;display:block}',
     '.video-lightbox-frame::after{content:"";position:absolute;inset:0;z-index:2;border-radius:inherit;padding:1px;background:linear-gradient(155deg,rgba(255,255,255,.75),rgba(255,255,255,.1) 36%,rgba(255,255,255,.04) 64%,rgba(255,255,255,.4));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude;pointer-events:none}',
-    '.video-lightbox-close{position:absolute;top:1rem;right:1rem;width:44px;height:44px;border:0;border-radius:50%;background:rgba(255,255,255,.12);color:#fff;font-size:1.7rem;line-height:1;cursor:pointer}',
+    '.video-lightbox-close{position:absolute;z-index:2;top:1rem;right:1rem;width:44px;height:44px;border:0;border-radius:50%;background:rgba(255,255,255,.12);color:#fff;font-size:1.7rem;line-height:1;cursor:pointer}',
     '.video-lightbox-close:hover{background:rgba(255,255,255,.22)}',
     'html.lightbox-open,html.lightbox-open body{overflow:hidden}'
   ].join('');
@@ -16,11 +17,12 @@
   var overlay = document.createElement('div');
   overlay.className = 'video-lightbox';
   overlay.hidden = true;
-  overlay.innerHTML = '<button type="button" class="video-lightbox-close" aria-label="Cerrar">\u00d7</button><div class="video-lightbox-frame"><video class="video-lightbox-player" controls playsinline autoplay loop></video></div>';
+  overlay.innerHTML = '<div class="video-vignette" aria-hidden="true"></div><button type="button" class="video-lightbox-close" aria-label="Cerrar">\u00d7</button><div class="video-lightbox-frame"><video class="video-lightbox-player" controls playsinline autoplay loop></video></div>';
   document.body.appendChild(overlay);
 
   var player = overlay.querySelector('video');
   var frame = overlay.querySelector('.video-lightbox-frame');
+  var vignette = overlay.querySelector('.video-vignette');
   var closeBtn = overlay.querySelector('button');
   var sourceVid = null;
   var origin = null;
@@ -33,12 +35,17 @@
     return { left: (window.innerWidth - w) / 2, top: (window.innerHeight - h) / 2, width: w, height: h };
   }
 
-  function setBox(box, animate) {
+  function setBox(box, animate, expanded) {
     frame.style.transition = animate ? 'left ' + move + ', top ' + move + ', width ' + move + ', height ' + move : 'none';
     frame.style.left = box.left + 'px';
     frame.style.top = box.top + 'px';
     frame.style.width = box.width + 'px';
     frame.style.height = box.height + 'px';
+    vignette.style.transition = animate ? 'left ' + move + ', top ' + move + ', transform ' + move + ', opacity ' + move : 'none';
+    vignette.style.left = (box.left + box.width / 2) + 'px';
+    vignette.style.top = (box.top + box.height / 2) + 'px';
+    vignette.style.transform = 'translate(-50%, -50%) scale(' + (expanded ? '1' : '.18') + ')';
+    vignette.style.opacity = expanded ? '1' : '0';
   }
 
   function playNow(video, withSound) {
@@ -91,7 +98,7 @@
       finishClose(fromPop);
       return;
     }
-    setBox(origin, true);
+    setBox(origin, true, false);
     setTimeout(function () { finishClose(fromPop); }, 540);
   }
 
@@ -111,9 +118,9 @@
     try { player.currentTime = 0; } catch (err) {}
     overlay.hidden = false;
     document.documentElement.classList.add('lightbox-open');
-    setBox(origin || finalBox(), false);
+    setBox(origin || finalBox(), false, false);
     void frame.offsetWidth;
-    requestAnimationFrame(function () { setBox(finalBox(), true); });
+    requestAnimationFrame(function () { setBox(finalBox(), true, true); });
     var prev = history.state || { screen: 'site', section: 'proyectos', i: 0 };
     if (!prev.lightbox) {
       history.pushState({
