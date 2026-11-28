@@ -93,7 +93,14 @@
     if (root.classList.contains('entered')) {
       if (thenId) {
         var el = document.getElementById(thenId);
-        if (el) sitio.scrollTo({ top: el.offsetTop, behavior: fromPop ? 'auto' : 'smooth' });
+        if (el) {
+          var top = el.offsetTop;
+          var next = el.nextElementSibling;
+          var bottom = next ? next.offsetTop : sitio.scrollHeight;
+          var y = sitio.scrollTop;
+          var inside = y >= top - 4 && y < bottom - 4;
+          if (!(fromPop && inside)) sitio.scrollTo({ top: top, behavior: fromPop ? 'auto' : 'smooth' });
+        }
       }
       return;
     }

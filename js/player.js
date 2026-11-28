@@ -2,15 +2,14 @@
   var style = document.createElement('style');
   style.textContent = [
     '#proyectos .slide-media{cursor:pointer}',
-    '.video-lightbox{position:fixed;inset:0;z-index:400;display:flex;align-items:center;justify-content:center;padding:4vh 4vw;background:rgba(0,0,0,.9)}',
+    '.video-lightbox{position:fixed;inset:0;z-index:400;background:transparent}',
     '.video-lightbox[hidden]{display:none}',
-    '.video-lightbox-frame{position:relative;height:min(92vh,92dvh);width:auto;max-width:92vw;aspect-ratio:9/16;border-radius:16px;overflow:hidden;box-shadow:0 24px 70px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.28)}',
-    '.video-lightbox-player{width:100%;height:100%;object-fit:contain;background:#000;display:block}',
+    '.video-lightbox-frame{position:fixed;margin:0;border-radius:16px;overflow:hidden;background:transparent;box-shadow:0 24px 70px rgba(0,0,0,.28)}',
+    '.video-lightbox-player{width:100%;height:100%;object-fit:cover;background:transparent;display:block}',
     '.video-lightbox-frame::after{content:"";position:absolute;inset:0;z-index:2;border-radius:inherit;padding:1px;background:linear-gradient(155deg,rgba(255,255,255,.75),rgba(255,255,255,.1) 36%,rgba(255,255,255,.04) 64%,rgba(255,255,255,.4));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude;pointer-events:none}',
     '.video-lightbox-close{position:absolute;top:1rem;right:1rem;width:44px;height:44px;border:0;border-radius:50%;background:rgba(255,255,255,.12);color:#fff;font-size:1.7rem;line-height:1;cursor:pointer}',
     '.video-lightbox-close:hover{background:rgba(255,255,255,.22)}',
-    'html.lightbox-open,html.lightbox-open body{overflow:hidden}',
-    'html.lightbox-open #sitio{overflow:hidden}'
+    'html.lightbox-open,html.lightbox-open body{overflow:hidden}'
   ].join('');
   document.head.appendChild(style);
 
@@ -21,8 +20,26 @@
   document.body.appendChild(overlay);
 
   var player = overlay.querySelector('video');
+  var frame = overlay.querySelector('.video-lightbox-frame');
   var closeBtn = overlay.querySelector('button');
   var sourceVid = null;
+  var origin = null;
+  var closing = false;
+  var move = '.55s cubic-bezier(.22,1,.36,1)';
+
+  function finalBox() {
+    var h = Math.min(window.innerHeight * 0.92, window.innerWidth * 0.92 * 16 / 9);
+    var w = h * 9 / 16;
+    return { left: (window.innerWidth - w) / 2, top: (window.innerHeight - h) / 2, width: w, height: h };
+  }
+
+  function setBox(box, animate) {
+    frame.style.transition = animate ? 'left ' + move + ', top ' + move + ', width ' + move + ', height ' + move : 'none';
+    frame.style.left = box.left + 'px';
+    frame.style.top = box.top + 'px';
+    frame.style.width = box.width + 'px';
+    frame.style.height = box.height + 'px';
+  }
 
   function playNow(video, withSound) {
     if (!video) return;
@@ -39,24 +56,54 @@
     });
   }
 
-  function closeLightbox(fromPop) {
+  function finishClose(fromPop) {
     var back = sourceVid;
+    var media = origin && origin.media;
     sourceVid = null;
+    origin = null;
     player.pause();
     player.removeAttribute('src');
     player.load();
     overlay.hidden = true;
     document.documentElement.classList.remove('lightbox-open');
+    if (media) media.style.visibility = '';
     if (back && back.getAttribute('src')) {
       back.muted = true;
       playNow(back, false);
     }
-    if (!fromPop && history.state && history.state.lightbox) history.back();
+    if (!fromPop && history.state && history.state.lightbox) {
+      var panel = document.getElementById('sitio');
+      var saved = panel ? panel.scrollTop : 0;
+      history.back();
+      var restore = function () { if (panel) panel.scrollTop = saved; };
+      restore();
+      requestAnimationFrame(restore);
+      setTimeout(restore, 40);
+    }
+    closing = false;
+  }
+
+  function closeLightbox(fromPop) {
+    if (overlay.hidden || closing) return;
+    closing = true;
+    player.pause();
+    if (!origin) {
+      finishClose(fromPop);
+      return;
+    }
+    setBox(origin, true);
+    setTimeout(function () { finishClose(fromPop); }, 540);
   }
 
   function openLightbox(src, fromVid) {
     sourceVid = fromVid || null;
+    var media = fromVid && fromVid.closest ? fromVid.closest('.slide-media') : null;
+    var rect = media ? media.getBoundingClientRect() : null;
+    origin = rect
+      ? { left: rect.left, top: rect.top, width: rect.width, height: rect.height, media: media }
+      : null;
     if (sourceVid) sourceVid.pause();
+    if (media) media.style.visibility = 'hidden';
     player.loop = true;
     player.muted = false;
     player.volume = 1;
@@ -64,6 +111,9 @@
     try { player.currentTime = 0; } catch (err) {}
     overlay.hidden = false;
     document.documentElement.classList.add('lightbox-open');
+    setBox(origin || finalBox(), false);
+    void frame.offsetWidth;
+    requestAnimationFrame(function () { setBox(finalBox(), true); });
     var prev = history.state || { screen: 'site', section: 'proyectos', i: 0 };
     if (!prev.lightbox) {
       history.pushState({
