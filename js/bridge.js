@@ -105,6 +105,20 @@
       return;
     }
 
+    if (thenId !== 'proyectos') {
+      resetCopy();
+      document.body.classList.remove('bridging');
+      root.classList.remove('locked', 'opening', 'move-in');
+      root.classList.add('entered');
+      hero.style.zIndex = '';
+      btn.style.visibility = '';
+      var destNow = document.getElementById(thenId);
+      if (destNow) sitio.scrollTop = destNow.offsetTop;
+      window.dispatchEvent(new Event('projects-enter'));
+      tellDock(thenId);
+      return;
+    }
+
     var title = sitio.querySelector('.projects-head h2');
     var hint = sitio.querySelector('.projects-hint');
     var from = btn.getBoundingClientRect();
