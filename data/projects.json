@@ -32,6 +32,14 @@
       "descripcion": "Consistencia visual y engagement. Explica cuántos reels, el concepto de la serie y el rendimiento.",
       "filtro": "shorts",
       "caracteristicas": ["texto", "subtitulos"]
+    },
+    {
+      "id": "05",
+      "categoria": "Shorts",
+      "titulo": "Motivación",
+      "descripcion": "Video mostivador con estilo reflexibo y relajante, enfocado en enfatizar el mensaje transmitido.",
+      "filtro": "shorts",
+      "caracteristicas": ["texto", "subtitulos", "audio"]
     }
   ]
 }
