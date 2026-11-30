@@ -443,12 +443,16 @@ async function initProjects() {
 
   track.innerHTML = data.map((p) => {
     const id = String(p.id).padStart(2, '0');
-    return (
-      '<article class="project-slide" data-video="' + id + '">' +
-        '<div class="slide-video"><div class="slide-media">' +
+    const showVideo = p.mostrarVideo !== false;
+    const videoBlock = showVideo
+      ? '<div class="slide-video"><div class="slide-media">' +
           '<span class="slot-number">' + id + '</span>' +
           '<video class="slide-vid" muted playsinline loop preload="auto"></video>' +
-        '</div></div>' +
+        '</div></div>'
+      : '';
+    return (
+      '<article class="project-slide' + (showVideo ? '' : ' no-video') + '" data-video="' + id + '">' +
+        videoBlock +
         '<div class="slide-copy">' +
           '<span class="proj-num">' + id + '</span>' +
           '<div class="proj-desc-box">' +

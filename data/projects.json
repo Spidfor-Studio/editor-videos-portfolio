@@ -1,8 +1,9 @@
 {
-  "instrucciones": "En cada proyecto, caracteristicas decide los iconos. Nombres exactos: audio, texto, subtitulos. Para el boton del canal, agrega canal con url. El texto del boton es canal.nombre. Si lo dejas vacio, se usa el usuario del enlace, por ejemplo @cuenta.",
+  "instrucciones": "En cada proyecto, caracteristicas decide los iconos. Nombres exactos: audio, texto, subtitulos. mostrarVideo en true enseña el video; en false lo oculta y deja el numero, el texto, los iconos y el canal. Para el boton del canal, agrega canal con url. El texto del boton es canal.nombre. Si lo dejas vacio, se usa el usuario del enlace, por ejemplo @cuenta.",
   "proyectos": [
     {
       "id": "01",
+      "mostrarVideo": true,
       "categoria": "Shorts / Reels",
       "titulo": "Reel Dinámico Marca X",
       "descripcion": "Edición rápida, ritmo y texto impactante. Aquí puedes escribir todo el detalle del proyecto: cliente, objetivo, duración, herramientas usadas y resultados.",
@@ -11,6 +12,7 @@
     },
     {
       "id": "02",
+      "mostrarVideo": true,
       "categoria": "Promocionales",
       "titulo": "Maison D`emori",
       "descripcion": "Video de presentacion de un nuevo proyecto, edicion centrada en llamar la atencion del publico y crear la sensacion de que algo increible está por llegar.",
@@ -19,6 +21,7 @@
     },
     {
       "id": "03",
+      "mostrarVideo": true,
       "categoria": "YouTube / Largo",
       "titulo": "Documental Corto",
       "descripcion": "Storytelling y postproducción completa. Describe la historia, el estilo visual y el mensaje final.",
@@ -27,6 +30,7 @@
     },
     {
       "id": "04",
+      "mostrarVideo": true,
       "categoria": "Shorts / Reels",
       "titulo": "Serie de Reels",
       "descripcion": "Consistencia visual y engagement. Explica cuántos reels, el concepto de la serie y el rendimiento.",
@@ -35,6 +39,7 @@
     },
     {
       "id": "05",
+      "mostrarVideo": true,
       "categoria": "Shorts",
       "titulo": "Motivación",
       "descripcion": "Video mostivador con estilo reflexibo y relajante, enfocado en enfatizar el mensaje transmitido.",
