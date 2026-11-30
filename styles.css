@@ -103,6 +103,9 @@ html.move-in .projects-viewport,html.entered .projects-viewport{transform:none;t
 .proj-desc-box .category{display:block;font-size:.85rem;color:#8a6e3b;font-weight:500;margin-bottom:.35rem}
 .proj-desc-box h3{font-size:clamp(1.45rem,2vw,1.85rem);line-height:1;margin-bottom:.45rem;color:#14120c}
 .proj-desc-box p{color:#3c3934;font-size:.9rem;line-height:1.55;white-space:pre-line}
+.canal-link{position:relative;z-index:2;display:inline-flex;align-items:center;gap:.4rem;max-width:100%;margin-top:.8rem;padding:.42rem .72rem;border-radius:999px;border:1px solid rgba(0,0,0,.55);background:rgba(255,255,255,.38);color:#14120c;text-decoration:none;font-size:.78rem;font-weight:600}
+.canal-link svg{width:15px;height:15px;flex:none}
+.canal-link span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .proj-traits{display:flex;flex-wrap:wrap;gap:.55rem .7rem;margin-top:.9rem;color:#3c3934}
 .trait{width:22px;height:22px;display:grid;place-items:center}
 .trait svg{width:18px;height:18px;display:block}

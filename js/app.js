@@ -407,6 +407,22 @@ function traitsHtml(list) {
   return '<div class="proj-traits">' + items.join('') + '</div>';
 }
 
+function canalHtml(canal) {
+  if (!canal || !canal.url) return '';
+  const url = String(canal.url).trim();
+  if (!url) return '';
+  let name = String(canal.nombre || '').trim();
+  if (!name) {
+    const match = url.match(/@([^/?#]+)/);
+    name = match ? '@' + decodeURIComponent(match[1]) : 'Ver canal';
+  }
+  const safeUrl = url.replace(/&/g, '&').replace(/"/g, '"').replace(/</g, '<');
+  const safeName = name.replace(/&/g, '&').replace(/</g, '<').replace(/>/g, '>');
+  return '<a class="canal-link" href="' + safeUrl + '" target="_blank" rel="noopener noreferrer">' +
+    '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6h4v4M10 14 18 6M8 7H6.5A1.5 1.5 0 0 0 5 8.5v9A1.5 1.5 0 0 0 6.5 19h9a1.5 1.5 0 0 0 1.5-1.5V16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
+    '<span>' + safeName + '</span></a>';
+}
+
 async function initProjects() {
   const stage = document.getElementById('proyectos');
   const track = document.getElementById('projectsTrack');
@@ -439,6 +455,7 @@ async function initProjects() {
             '<span class="category">' + escapeHtml(p.categoria) + '</span>' +
             '<h3>' + escapeHtml(p.titulo) + '</h3>' +
             '<p>' + escapeHtml(p.descripcion) + '</p>' +
+            canalHtml(p.canal) +
             traitsHtml(p.caracteristicas) +
           '</div>' +
         '</div>' +

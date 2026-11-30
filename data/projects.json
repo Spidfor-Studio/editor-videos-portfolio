@@ -1,5 +1,5 @@
 {
-  "instrucciones": "En cada proyecto, la lista caracteristicas decide los iconos del pie del cuadro. Escribe solo las que correspondan. Nombres exactos: audio, texto, subtitulos.",
+  "instrucciones": "En cada proyecto, caracteristicas decide los iconos. Nombres exactos: audio, texto, subtitulos. Para el boton del canal, agrega canal con url. El texto del boton es canal.nombre. Si lo dejas vacio, se usa el usuario del enlace, por ejemplo @cuenta.",
   "proyectos": [
     {
       "id": "01",
@@ -39,7 +39,11 @@
       "titulo": "Motivación",
       "descripcion": "Video mostivador con estilo reflexibo y relajante, enfocado en enfatizar el mensaje transmitido.",
       "filtro": "shorts",
-      "caracteristicas": ["texto", "subtitulos", "audio"]
+      "caracteristicas": ["texto", "subtitulos", "audio"],
+      "canal": {
+        "nombre": "@acj.poder.sin.lim",
+        "url": "https://www.tiktok.com/@acj.poder.sin.lim?_r=1&_t=ZS-9BpIIk5kI8m"
+      }
     }
   ]
 }
