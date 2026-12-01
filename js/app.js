@@ -262,7 +262,7 @@ function bindProjectScroller(stage, track) {
       if (copy) copy.style.pointerEvents = ad < 0.45 ? 'auto' : 'none';
       const vid = slide.querySelector('video');
       if (vid) vid.style.filter = blur > 0.3 ? 'blur(' + blur.toFixed(2) + 'px)' : 'none';
-      if (vid && vid.getAttribute('src')) {
+      if (vid && vid.getAttribute('src') && !vid.closest('.video-off')) {
         if (open && ad < 0.45) vid.play().catch(() => {});
         else vid.pause();
       }
@@ -444,15 +444,12 @@ async function initProjects() {
   track.innerHTML = data.map((p) => {
     const id = String(p.id).padStart(2, '0');
     const showVideo = p.mostrarVideo !== false;
-    const videoBlock = showVideo
-      ? '<div class="slide-video"><div class="slide-media">' +
+    return (
+      '<article class="project-slide" data-video="' + id + '">' +
+        '<div class="slide-video"><div class="slide-media' + (showVideo ? '' : ' video-off') + '">' +
           '<span class="slot-number">' + id + '</span>' +
           '<video class="slide-vid" muted playsinline loop preload="auto"></video>' +
-        '</div></div>'
-      : '';
-    return (
-      '<article class="project-slide' + (showVideo ? '' : ' no-video') + '" data-video="' + id + '">' +
-        videoBlock +
+        '</div></div>' +
         '<div class="slide-copy">' +
           '<span class="proj-num">' + id + '</span>' +
           '<div class="proj-desc-box">' +
@@ -472,6 +469,7 @@ async function initProjects() {
     const media = slide.querySelector('.slide-media');
     const videoEl = slide.querySelector('video');
     const isFirst = slide === track.querySelector('.project-slide');
+    const off = media.classList.contains('video-off');
     findVideo(id).then((src) => {
       if (!src || !videoEl) return;
       videoEl.src = src;
@@ -480,12 +478,16 @@ async function initProjects() {
       if (thumb) thumb.remove();
       const num = media.querySelector('.slot-number');
       if (num) num.style.display = 'none';
+      if (off) {
+        videoEl.pause();
+        return;
+      }
       if (isFirst && document.documentElement.classList.contains('entered')) {
         videoEl.play().catch(() => {});
       }
     });
     findThumbnail(id).then((thumb) => {
-      if (!thumb || videoEl.getAttribute('src') || media.querySelector('.slot-thumb')) return;
+      if (off || !thumb || videoEl.getAttribute('src') || media.querySelector('.slot-thumb')) return;
       const img = document.createElement('img');
       img.className = 'slot-thumb';
       img.alt = '';
