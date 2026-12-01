@@ -6,6 +6,8 @@
     '.video-lightbox[hidden]{display:none}',
     '.video-vignette{position:fixed;z-index:0;border-radius:50%;pointer-events:none;opacity:0;background:radial-gradient(circle,rgba(0,0,0,.94) 0%,rgba(0,0,0,.9) 12%,rgba(0,0,0,.7) 22%,rgba(0,0,0,.4) 34%,rgba(0,0,0,.14) 46%,transparent 60%)}',
     '.video-lightbox-frame{position:fixed;z-index:1;margin:0;border-radius:16px;overflow:hidden;background:transparent;box-shadow:0 24px 70px rgba(0,0,0,.28)}',
+    '.video-lightbox-frame.blank{background:#000}',
+    '.video-lightbox-frame.blank .video-lightbox-player{display:none}',
     '.video-lightbox-player{width:100%;height:100%;object-fit:cover;background:transparent;display:block}',
     '.video-lightbox-frame::after{content:"";position:absolute;inset:0;z-index:2;border-radius:inherit;padding:1px;background:linear-gradient(155deg,rgba(255,255,255,.75),rgba(255,255,255,.1) 36%,rgba(255,255,255,.04) 64%,rgba(255,255,255,.4));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude;pointer-events:none}',
     '.video-lightbox-close{position:absolute;z-index:2;top:1rem;right:1rem;width:44px;height:44px;border:0;border-radius:50%;background:rgba(255,255,255,.12);color:#fff;font-size:1.7rem;line-height:1;cursor:pointer}',
@@ -74,10 +76,11 @@
     player.pause();
     player.removeAttribute('src');
     player.load();
+    frame.classList.remove('blank');
     overlay.hidden = true;
     document.documentElement.classList.remove('lightbox-open');
     if (media) media.style.visibility = '';
-    if (back && back.getAttribute('src')) {
+    if (back && back.getAttribute('src') && !(back.closest && back.closest('.video-off'))) {
       back.muted = true;
       playNow(back, false);
     }
@@ -105,20 +108,27 @@
     setTimeout(function () { finishClose(fromPop); }, 540);
   }
 
-  function openLightbox(src, fromVid) {
-    sourceVid = fromVid || null;
-    var media = fromVid && fromVid.closest ? fromVid.closest('.slide-media') : null;
+  function openLightbox(src, fromVid, blankMedia) {
+    var media = blankMedia || (fromVid && fromVid.closest ? fromVid.closest('.slide-media') : null);
+    var blank = !!blankMedia;
+    sourceVid = blank ? null : (fromVid || null);
     var rect = media ? media.getBoundingClientRect() : null;
     origin = rect
       ? { left: rect.left, top: rect.top, width: rect.width, height: rect.height, media: media }
       : null;
     if (sourceVid) sourceVid.pause();
     if (media) media.style.visibility = 'hidden';
-    player.loop = true;
-    player.muted = false;
-    player.volume = 1;
-    if (player.getAttribute('src') !== src) player.src = src;
-    try { player.currentTime = 0; } catch (err) {}
+    frame.classList.toggle('blank', blank);
+    if (blank) {
+      player.pause();
+      player.removeAttribute('src');
+    } else {
+      player.loop = true;
+      player.muted = false;
+      player.volume = 1;
+      if (player.getAttribute('src') !== src) player.src = src;
+      try { player.currentTime = 0; } catch (err) {}
+    }
     overlay.hidden = false;
     document.documentElement.classList.add('lightbox-open');
     setBox(origin || finalBox(), false, false);
@@ -133,9 +143,10 @@
         lightbox: true
       }, '', location.href);
     }
+    if (blank) return;
     playNow(player, true);
     player.addEventListener('canplay', function once() {
-      if (!overlay.hidden) playNow(player, true);
+      if (!overlay.hidden && !frame.classList.contains('blank')) playNow(player, true);
     }, { once: true });
   }
 
@@ -144,6 +155,12 @@
     var media = e.target.closest ? e.target.closest('#proyectos .slide-media') : null;
     if (!media) return;
     var vid = media.querySelector('video');
+    if (media.classList.contains('video-off')) {
+      e.preventDefault();
+      e.stopPropagation();
+      openLightbox(null, null, media);
+      return;
+    }
     var src = vid && (vid.currentSrc || vid.getAttribute('src'));
     if (!src) return;
     e.preventDefault();

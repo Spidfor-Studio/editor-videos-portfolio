@@ -479,7 +479,8 @@ async function initProjects() {
       const num = media.querySelector('.slot-number');
       if (num) num.style.display = 'none';
       if (off) {
-        videoEl.pause();
+        videoEl.removeAttribute('src');
+        videoEl.load();
         return;
       }
       if (isFirst && document.documentElement.classList.contains('entered')) {
