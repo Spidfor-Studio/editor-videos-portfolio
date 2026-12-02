@@ -6,7 +6,7 @@
       "mostrarVideo": false,
       "categoria": "Shorts / Reels",
       "titulo": "Reel Dinámico Marca X",
-      "descripcion": "Edición rápida, ritmo y texto impactante. Aquí puedes escribir todo el detalle del proyecto: cliente, objetivo, duración, herramientas usadas y resultados.",
+      "descripcion": "Edición de un video corto a partir de las tomas del cliente. Ritmo, texto y audio para que el mensaje entre rápido.",
       "filtro": "shorts",
       "caracteristicas": ["audio", "texto", "subtitulos"]
     },
@@ -22,10 +22,10 @@
     {
       "id": "03",
       "mostrarVideo": false,
-      "categoria": "YouTube / Largo",
-      "titulo": "Documental Corto",
-      "descripcion": "Storytelling y postproducción completa. Describe la historia, el estilo visual y el mensaje final.",
-      "filtro": "youtube",
+      "categoria": "Shorts",
+      "titulo": "Pieza Narrativa",
+      "descripcion": "Edición en formato corto sobre material ya grabado. El corte ordena la historia sin alargar el video.",
+      "filtro": "shorts",
       "caracteristicas": ["audio", "subtitulos"]
     },
     {
@@ -33,7 +33,7 @@
       "mostrarVideo": false,
       "categoria": "Shorts / Reels",
       "titulo": "Serie de Reels",
-      "descripcion": "Consistencia visual y engagement. Explica cuántos reels, el concepto de la serie y el rendimiento.",
+      "descripcion": "Serie de videos cortos con el mismo ritmo y tratamiento. Editados a partir del material enviado, listos para publicar.",
       "filtro": "shorts",
       "caracteristicas": ["texto", "subtitulos"]
     },
