@@ -88,25 +88,25 @@
       if (vid) vid.controls = front;
       if (front) {
         card.style.zIndex = '30';
-        card.style.transform = 'translateY(0) scale(1)';
+        card.style.transform = 'translateX(0) scale(1)';
         card.style.opacity = '1';
         card.style.pointerEvents = 'auto';
       } else if (d > 0 && d <= 3) {
-        var peek = 42 + (d - 1) * 20;
+        var peek = 46 + (d - 1) * 22;
         card.style.zIndex = String(20 - d);
-        card.style.transform = 'translateY(' + (-peek) + 'px) scale(' + (1 - 0.035 * d) + ')';
+        card.style.transform = 'translateX(' + peek + 'px) scale(' + (1 - 0.03 * d) + ')';
         card.style.opacity = '1';
         card.style.pointerEvents = 'auto';
       } else if (d === -1) {
         card.style.zIndex = '19';
-        card.style.transform = 'translateY(36px) scale(.965)';
+        card.style.transform = 'translateX(-36px) scale(.97)';
         card.style.opacity = '1';
         card.style.pointerEvents = 'auto';
       } else {
         card.style.zIndex = '0';
         card.style.opacity = '0';
         card.style.pointerEvents = 'none';
-        card.style.transform = 'translateY(' + (d > 0 ? '-70px' : '70px') + ') scale(.9)';
+        card.style.transform = 'translateX(' + (d > 0 ? '80px' : '-80px') + ') scale(.9)';
       }
     });
   }
