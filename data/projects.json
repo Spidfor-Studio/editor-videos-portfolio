@@ -3,7 +3,7 @@
   "proyectos": [
     {
       "id": "01",
-      "mostrarVideo": false,
+      "mostrarVideo": true,
       "categoria": "Shorts / Reels",
       "titulo": "Reel Dinámico Marca X",
       "descripcion": "Edición de un video corto a partir de las tomas del cliente. Ritmo, texto y audio para que el mensaje entre rápido.",
@@ -12,7 +12,7 @@
     },
     {
       "id": "02",
-      "mostrarVideo": false,
+      "mostrarVideo": true,
       "categoria": "Promocionales",
       "titulo": "Maison D`emori",
       "descripcion": "Video de presentacion de un nuevo proyecto, edicion centrada en llamar la atencion del publico y crear la sensacion de que algo increible está por llegar.",
@@ -21,7 +21,7 @@
     },
     {
       "id": "03",
-      "mostrarVideo": false,
+      "mostrarVideo": true,
       "categoria": "Shorts",
       "titulo": "Pieza Narrativa",
       "descripcion": "Edición en formato corto sobre material ya grabado. El corte ordena la historia sin alargar el video.",
@@ -30,7 +30,7 @@
     },
     {
       "id": "04",
-      "mostrarVideo": false,
+      "mostrarVideo": true,
       "categoria": "Shorts / Reels",
       "titulo": "Serie de Reels",
       "descripcion": "Serie de videos cortos con el mismo ritmo y tratamiento. Editados a partir del material enviado, listos para publicar.",
