@@ -39,7 +39,7 @@
     },
     {
       "id": "05",
-      "mostrarVideo": false,
+      "mostrarVideo": true,
       "categoria": "Shorts",
       "titulo": "Motivación",
       "descripcion": "Video mostivador con estilo reflexibo y relajante, enfocado en enfatizar el mensaje transmitido.",
