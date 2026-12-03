@@ -112,6 +112,8 @@ async function findVideo(label) {
   return checks.find(Boolean) || null;
 }
 
+window.findProjectVideo = findVideo;
+
 function thumbCandidates(num) {
   const label = String(num).padStart(2, '0');
   const bases = [
