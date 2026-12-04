@@ -233,6 +233,7 @@ function bindProjectScroller(stage, track) {
     const { n, pos } = metrics();
     if (!n) return;
     const shift = window.innerWidth < 768 ? 54 : 46;
+    const mobile = window.innerWidth < 768;
     const open = document.documentElement.classList.contains('entered');
 
     items.forEach((slide, i) => {
@@ -247,12 +248,27 @@ function bindProjectScroller(stage, track) {
         scale = 0.68 + 0.38 * t;
         blur = (1 - t) * 3;
       }
+      const motion = 'translate3d(' + (delta * shift) + '%, 0, 0) scale(' + scale + ')';
       slide.style.opacity = ad > 1.25 ? '0' : '1';
       slide.style.filter = 'none';
-      slide.style.transform = 'translate3d(' + (delta * shift) + '%, 0, 0) scale(' + scale + ')';
       slide.style.zIndex = String(20 - Math.round(ad * 8));
       slide.style.visibility = ad > 1.25 ? 'hidden' : 'visible';
       slide.style.pointerEvents = 'none';
+      const videoWrap = slide.querySelector('.slide-video');
+      if (mobile) {
+        slide.style.transform = 'none';
+        if (videoWrap) {
+          videoWrap.style.transform = motion;
+          videoWrap.style.transformOrigin = 'center center';
+        }
+        const current = ad < 0.45;
+        slide.classList.toggle('is-current', current);
+        if (!current) slide.classList.remove('details-open');
+      } else {
+        slide.style.transform = motion;
+        if (videoWrap) videoWrap.style.transform = '';
+        slide.classList.remove('is-current', 'details-open');
+      }
       const media = slide.querySelector('.slide-media');
       const copy = slide.querySelector('.slide-copy');
       if (media) {
@@ -341,12 +357,34 @@ function bindProjectScroller(stage, track) {
     cancelAnimationFrame(snapAnim);
     locking = false;
   }, { passive: true });
+  stage.addEventListener('touchmove', (e) => {
+    if (window.innerWidth >= 768) return;
+    const dx = e.touches[0].clientX - startX;
+    const dy = e.touches[0].clientY - startY;
+    const copy = e.target.closest ? e.target.closest('.slide-copy') : null;
+    const sheet = copy && copy.closest('.details-open');
+    if (sheet && Math.abs(dy) > Math.abs(dx)) return;
+    if (e.cancelable) e.preventDefault();
+  }, { passive: false });
   stage.addEventListener('touchend', (e) => {
     const dx = e.changedTouches[0].clientX - startX;
     const dy = e.changedTouches[0].clientY - startY;
-    if (Math.abs(dx) < 42 || Math.abs(dx) < Math.abs(dy)) return;
     const { pos } = metrics();
-    snapTo(Math.round(pos) + (dx < 0 ? 1 : -1));
+    const index = Math.round(pos);
+    const current = slides()[index];
+    if (window.innerWidth < 768 && current) {
+      if (current.classList.contains('details-open') && dy > 56 && Math.abs(dy) > Math.abs(dx)) {
+        current.classList.remove('details-open');
+        return;
+      }
+      if (dy < -56 && Math.abs(dy) > Math.abs(dx)) {
+        current.classList.add('details-open');
+        return;
+      }
+    }
+    if (Math.abs(dx) < 42 || Math.abs(dx) < Math.abs(dy)) return;
+    slides().forEach((slide) => slide.classList.remove('details-open'));
+    snapTo(index + (dx < 0 ? 1 : -1));
   }, { passive: true });
 
   stage.addEventListener('wheel', () => {
@@ -355,6 +393,12 @@ function bindProjectScroller(stage, track) {
   }, { passive: true });
 
   track.addEventListener('click', (e) => {
+    if (window.innerWidth < 768 && e.target.closest && e.target.closest('.slide-copy')) {
+      if (e.target.closest('a')) return;
+      const slide = e.target.closest('.project-slide');
+      if (slide && slide.classList.contains('is-current')) slide.classList.toggle('details-open');
+      return;
+    }
     const media = e.target.closest ? e.target.closest('.slide-media') : null;
     if (!media) return;
     const slide = media.closest('.project-slide');

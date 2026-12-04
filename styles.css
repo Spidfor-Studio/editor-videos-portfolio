@@ -152,6 +152,20 @@ html.move-in .projects-viewport,html.entered .projects-viewport{transform:none;t
   .trait{width:22px;height:22px}
   .trait svg{width:18px;height:18px}
 }
+@media (max-width:768px){
+  .projects-head{display:none}
+  .projects-sticky{padding-top:calc(.2rem + env(safe-area-inset-top))}
+  .project-slide{padding:0}
+  .slide-video{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding-bottom:4.2rem}
+  .slide-media{width:min(88vw,calc((100dvh - 8.2rem) * 9 / 16));height:min(calc(100dvh - 8.2rem),calc(88vw * 16 / 9));border-radius:18px}
+  .slide-copy{position:fixed;left:0;right:0;bottom:0;top:auto;width:100%;max-height:min(78dvh,640px);z-index:90;margin:0;padding:0 4vw calc(4.6rem + env(safe-area-inset-bottom));transform:translateY(calc(100% - 5.5rem));transition:transform .48s cubic-bezier(.22,1,.36,1);pointer-events:none;visibility:hidden;overflow:auto}
+  .slide-copy::before{content:'';display:block;width:42px;height:4px;border-radius:99px;background:rgba(20,18,12,.45);margin:.75rem auto .4rem}
+  .project-slide.is-current .slide-copy{visibility:visible;pointer-events:auto}
+  .project-slide.details-open .slide-copy{transform:translateY(0)}
+  .proj-num{display:none}
+  .proj-desc-box{max-height:none}
+  .proj-desc-box p{max-height:none;overflow:visible}
+}
 
 @media (hover:hover) and (pointer:fine){
   .logo:hover{opacity:.85}
