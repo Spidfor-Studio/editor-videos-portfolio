@@ -350,9 +350,11 @@ function bindProjectScroller(stage, track) {
 
   let startX = 0;
   let startY = 0;
+  let startTarget = null;
   stage.addEventListener('touchstart', (e) => {
     startX = e.touches[0].clientX;
     startY = e.touches[0].clientY;
+    startTarget = e.target;
     clearTimeout(snapTimer);
     cancelAnimationFrame(snapAnim);
     locking = false;
@@ -361,9 +363,10 @@ function bindProjectScroller(stage, track) {
     if (window.innerWidth >= 768) return;
     const dx = e.touches[0].clientX - startX;
     const dy = e.touches[0].clientY - startY;
-    const copy = e.target.closest ? e.target.closest('.slide-copy') : null;
-    const sheet = copy && copy.closest('.details-open');
-    if (sheet && Math.abs(dy) > Math.abs(dx)) return;
+    const onSheet = startTarget && startTarget.closest && startTarget.closest('.slide-sheet');
+    const open = onSheet && onSheet.closest('.details-open');
+    if (open && Math.abs(dy) > Math.abs(dx)) return;
+    if (!onSheet) return;
     if (e.cancelable) e.preventDefault();
   }, { passive: false });
   stage.addEventListener('touchend', (e) => {
@@ -372,12 +375,13 @@ function bindProjectScroller(stage, track) {
     const { pos } = metrics();
     const index = Math.round(pos);
     const current = slides()[index];
-    if (window.innerWidth < 768 && current) {
+    const onSheet = startTarget && startTarget.closest && startTarget.closest('.slide-sheet');
+    if (window.innerWidth < 768 && current && onSheet) {
       if (current.classList.contains('details-open') && dy > 56 && Math.abs(dy) > Math.abs(dx)) {
         current.classList.remove('details-open');
         return;
       }
-      if (dy < -56 && Math.abs(dy) > Math.abs(dx)) {
+      if (!current.classList.contains('details-open') && dy < -56 && Math.abs(dy) > Math.abs(dx)) {
         current.classList.add('details-open');
         return;
       }
