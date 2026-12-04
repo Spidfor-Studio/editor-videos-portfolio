@@ -495,6 +495,7 @@ async function initProjects() {
           '<video class="slide-vid" muted playsinline loop preload="auto"></video>' +
         '</div></div>' +
         '<div class="slide-copy">' +
+          '<div class="slide-sheet">' +
           '<span class="proj-num">' + id + '</span>' +
           '<div class="proj-desc-box">' +
             '<span class="category">' + escapeHtml(p.categoria) + '</span>' +
@@ -502,6 +503,7 @@ async function initProjects() {
             '<p>' + escapeHtml(p.descripcion) + '</p>' +
             canalHtml(p.canal) +
             traitsHtml(p.caracteristicas) +
+          '</div>' +
           '</div>' +
         '</div>' +
       '</article>'
