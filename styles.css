@@ -29,6 +29,7 @@ html[data-tone="proyectos"] .dim{opacity:.267}
 html[data-tone="sobre"] .dim{opacity:.533}
 html[data-tone="contacto"] .dim{opacity:.8}
 .hero{position:fixed;inset:0;z-index:80;min-height:100vh;min-height:100dvh;height:100vh;height:100dvh;display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden;background:transparent}
+.hero::before{content:'';position:absolute;left:50%;top:50%;z-index:1;width:min(128vw,980px);height:min(128vw,980px);transform:translate(-50%,-50%);border-radius:50%;pointer-events:none;background:radial-gradient(circle,rgba(255,255,255,.86) 0%,rgba(255,255,255,.62) 14%,rgba(255,255,255,.32) 30%,rgba(255,255,255,.12) 46%,transparent 64%)}
 body.bridging .hero{background:transparent}
 html.entered .hero{opacity:0;visibility:hidden;pointer-events:none;transition:opacity var(--move)}
 .site-panel{position:fixed;inset:0;z-index:50;background:transparent;overflow:hidden;opacity:0;visibility:hidden}
