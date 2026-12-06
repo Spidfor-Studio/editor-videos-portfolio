@@ -30,6 +30,9 @@ function setDock(id) {
   requestAnimationFrame(placeDockMark);
   const tone = id === 'inicio' || id === 'proyectos' || id === 'sobre' || id === 'contacto' ? id : 'proyectos';
   document.documentElement.dataset.tone = tone;
+  if (tone !== 'proyectos') {
+    document.querySelectorAll('.project-slide.details-open').forEach((el) => el.classList.remove('details-open'));
+  }
 }
 
 function sectionInView() {

@@ -162,8 +162,10 @@ html.move-in .projects-viewport,html.entered .projects-viewport{transform:none;t
   .slide-copy{position:fixed;left:0;right:0;bottom:0;top:auto;width:100%;height:min(74dvh,640px);max-height:min(74dvh,640px);z-index:90;margin:0;padding:0;transform:none;pointer-events:none;visibility:hidden;overflow:hidden;background:transparent;-webkit-mask-image:linear-gradient(to bottom,#000 0,#000 calc(100% - 4.7rem - env(safe-area-inset-bottom)),transparent calc(100% - env(safe-area-inset-bottom)));mask-image:linear-gradient(to bottom,#000 0,#000 calc(100% - 4.7rem - env(safe-area-inset-bottom)),transparent calc(100% - env(safe-area-inset-bottom)))}
   .slide-sheet{position:absolute;left:0;right:0;bottom:calc(5.15rem + env(safe-area-inset-bottom));display:block;height:auto;min-height:0;padding:.15rem 4vw 0;transform:translateY(calc(100% - 5.6rem));transition:transform .48s cubic-bezier(.22,1,.36,1)}
   .slide-sheet::before{content:'';display:block;width:42px;height:4px;border-radius:99px;background:rgba(20,18,12,.45);margin:.4rem auto .4rem}
-  .project-slide.is-current .slide-copy{visibility:visible;pointer-events:none}
-  .slide-sheet{pointer-events:auto}
+  .project-slide.is-current .slide-copy{visibility:hidden;pointer-events:none}
+  html[data-tone="proyectos"] .project-slide.is-current .slide-copy{visibility:visible}
+  .slide-sheet{pointer-events:none}
+  html[data-tone="proyectos"] .slide-sheet{pointer-events:auto}
   .project-slide.details-open .slide-sheet{transform:translateY(0)}
   .proj-num{display:none}
   .proj-desc-box{max-height:none;background:rgba(244,242,238,.86)}
