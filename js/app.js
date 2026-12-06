@@ -379,6 +379,16 @@ function bindProjectScroller(stage, track) {
     const index = Math.round(pos);
     const current = slides()[index];
     const onSheet = startTarget && startTarget.closest && startTarget.closest('.slide-sheet');
+    if (window.innerWidth < 768 && Math.abs(dx) < 18 && Math.abs(dy) < 18 && startTarget && startTarget.closest) {
+      const media = startTarget.closest('.slide-media');
+      const slide = media && media.closest('.project-slide');
+      const tapped = slide ? slides().indexOf(slide) : -1;
+      if (tapped >= 0 && tapped !== index) {
+        slides().forEach((item) => item.classList.remove('details-open'));
+        snapTo(tapped);
+        return;
+      }
+    }
     if (window.innerWidth < 768 && current && onSheet) {
       if (current.classList.contains('details-open') && dy > 56 && Math.abs(dy) > Math.abs(dx)) {
         current.classList.remove('details-open');

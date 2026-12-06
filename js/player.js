@@ -177,6 +177,8 @@
     if (e.target.closest && e.target.closest('.video-lightbox-close')) return;
     var media = e.target.closest ? e.target.closest('#proyectos .slide-media') : null;
     if (!media) return;
+    var slide = media.closest ? media.closest('.project-slide') : null;
+    if (slide && !slide.classList.contains('is-current') && window.innerWidth < 768) return;
     var vid = media.querySelector('video');
     if (media.classList.contains('video-off')) {
       e.preventDefault();

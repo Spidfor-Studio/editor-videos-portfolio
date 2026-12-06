@@ -157,7 +157,7 @@ html.move-in .projects-viewport,html.entered .projects-viewport{transform:none;t
   .projects-head{display:none}
   .projects-sticky{padding-top:0}
   .project-slide{padding:0}
-  .slide-video{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:calc(5rem + env(safe-area-inset-top)) 0 calc(13.4rem + env(safe-area-inset-bottom))}
+  .slide-video{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:calc(5rem + env(safe-area-inset-top)) 0 calc(13.4rem + env(safe-area-inset-bottom));pointer-events:none}
   .slide-media{width:min(62vw,calc((100dvh - 18.5rem) * 9 / 16));height:min(calc(100dvh - 18.5rem),calc(62vw * 16 / 9));border-radius:18px}
   .slide-copy{position:fixed;left:0;right:0;bottom:0;top:auto;width:100%;height:min(74dvh,640px);max-height:min(74dvh,640px);z-index:90;margin:0;padding:0;transform:none;pointer-events:none;visibility:hidden;overflow:hidden;background:transparent;-webkit-mask-image:linear-gradient(to bottom,#000 0,#000 calc(100% - 4.7rem - env(safe-area-inset-bottom)),transparent calc(100% - env(safe-area-inset-bottom)));mask-image:linear-gradient(to bottom,#000 0,#000 calc(100% - 4.7rem - env(safe-area-inset-bottom)),transparent calc(100% - env(safe-area-inset-bottom)))}
   .slide-sheet{position:absolute;left:0;right:0;bottom:calc(5.15rem + env(safe-area-inset-bottom));display:block;height:auto;min-height:0;padding:.15rem 4vw 0;transform:translateY(calc(100% - 5.6rem));transition:transform .48s cubic-bezier(.22,1,.36,1)}
