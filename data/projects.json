@@ -4,9 +4,9 @@
     {
       "id": "01",
       "mostrarVideo": true,
-      "categoria": "Shorts / Reels",
-      "titulo": "Reel Dinámico Marca X",
-      "descripcion": "Edición de un video corto a partir de las tomas del cliente. Ritmo, texto y audio para que el mensaje entre rápido.",
+      "categoria": "Shorts / Podcast",
+      "titulo": "Reel Dinámico de Video Podcast",
+      "descripcion": "Edición de un video corto a partir de un podcast completo, busqueda y selección de los momentos mas destacado.",
       "filtro": "shorts",
       "caracteristicas": ["audio", "texto", "subtitulos"]
     },
