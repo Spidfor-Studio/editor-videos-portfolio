@@ -109,10 +109,10 @@ function videoCandidates(label) {
 
 async function findVideo(label) {
   const candidates = videoCandidates(label);
-  const checks = await Promise.all(
-    candidates.map(async (src) => ((await urlExists(src)) ? src : null))
-  );
-  return checks.find(Boolean) || null;
+  for (let i = 0; i < candidates.length; i++) {
+    if (await urlExists(candidates[i])) return candidates[i];
+  }
+  return null;
 }
 
 function thumbCandidates(num) {
@@ -194,7 +194,8 @@ function loadBeforeAfter() {
   tryLoad(afterNames, afterEl);
 }
 
-loadBeforeAfter();
+const baSection = document.getElementById('antes-despues');
+if (!baSection || getComputedStyle(baSection).display !== 'none') loadBeforeAfter();
 
 function escapeHtml(str) {
   return String(str || '')
@@ -212,7 +213,21 @@ const FALLBACK_PROJECTS = [
 ];
 
 function bindProjectScroller(stage, track) {
-  const slides = () => [...track.querySelectorAll('.project-slide')];
+  const items = [...track.querySelectorAll('.project-slide')];
+  const slides = () => items;
+  const nodes = items.map((slide) => {
+    const media = slide.querySelector('.slide-media');
+    const vid = slide.querySelector('video');
+    return {
+      slide,
+      videoWrap: slide.querySelector('.slide-video'),
+      media,
+      copy: slide.querySelector('.slide-copy'),
+      vid,
+      off: !!(media && media.classList.contains('video-off')),
+      blur: ''
+    };
+  });
   const pin = stage.querySelector('.projects-sticky');
   const scroller = document.getElementById('sitio') || window;
   const panel = scroller === window ? null : scroller;
@@ -232,14 +247,14 @@ function bindProjectScroller(stage, track) {
   };
 
   const update = () => {
-    const items = slides();
     const { n, pos } = metrics();
     if (!n) return;
     const shift = window.innerWidth < 768 ? 54 : 46;
     const mobile = window.innerWidth < 768;
     const open = document.documentElement.classList.contains('entered');
 
-    items.forEach((slide, i) => {
+    nodes.forEach((node, i) => {
+      const slide = node.slide;
       const delta = i - pos;
       const ad = Math.abs(delta);
       let veil = 0;
@@ -257,33 +272,40 @@ function bindProjectScroller(stage, track) {
       slide.style.zIndex = String(20 - Math.round(ad * 8));
       slide.style.visibility = ad > 1.25 ? 'hidden' : 'visible';
       slide.style.pointerEvents = 'none';
-      const videoWrap = slide.querySelector('.slide-video');
       if (mobile) {
         slide.style.transform = 'none';
-        if (videoWrap) {
-          videoWrap.style.transform = motion;
-          videoWrap.style.transformOrigin = 'center center';
+        if (node.videoWrap) {
+          node.videoWrap.style.transform = motion;
+          node.videoWrap.style.transformOrigin = 'center center';
         }
         const current = ad < 0.45;
         slide.classList.toggle('is-current', current);
         if (!current) slide.classList.remove('details-open');
       } else {
         slide.style.transform = motion;
-        if (videoWrap) videoWrap.style.transform = '';
+        if (node.videoWrap) node.videoWrap.style.transform = '';
         slide.classList.remove('is-current', 'details-open');
       }
-      const media = slide.querySelector('.slide-media');
-      const copy = slide.querySelector('.slide-copy');
-      if (media) {
-        media.style.pointerEvents = 'auto';
-        media.style.setProperty('--peek', veil.toFixed(3));
+      if (node.media) {
+        node.media.style.pointerEvents = 'auto';
+        node.media.style.setProperty('--peek', veil.toFixed(3));
       }
-      if (copy) copy.style.pointerEvents = ad < 0.45 ? 'auto' : 'none';
-      const vid = slide.querySelector('video');
-      if (vid) vid.style.filter = blur > 0.3 ? 'blur(' + blur.toFixed(2) + 'px)' : 'none';
-      if (vid && vid.getAttribute('src') && !vid.closest('.video-off')) {
-        if (open && ad < 0.45) vid.play().catch(() => {});
-        else vid.pause();
+      if (node.copy) node.copy.style.pointerEvents = ad < 0.45 ? 'auto' : 'none';
+      const vid = node.vid;
+      if (vid) {
+        const nextBlur = blur > 0.3 ? 'blur(' + blur.toFixed(2) + 'px)' : 'none';
+        if (node.blur !== nextBlur) {
+          node.blur = nextBlur;
+          vid.style.filter = nextBlur;
+        }
+      }
+      if (vid && vid.getAttribute('src') && !node.off) {
+        const should = open && ad < 0.45;
+        if (should) {
+          if (vid.paused) vid.play().catch(() => {});
+        } else if (!vid.paused) {
+          vid.pause();
+        }
       }
     });
   };

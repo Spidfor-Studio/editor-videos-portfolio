@@ -37,8 +37,8 @@ html.opening:not(.entered) .site-panel{pointer-events:none}
 html.entered .site-panel{visibility:visible;opacity:1;overflow:auto;pointer-events:auto}
 .hero-content{position:relative;z-index:3;max-width:920px;padding:0 1.5rem}
 .hero-copy{margin:0 auto 1.6rem;transition:transform var(--move)}
-.hero-content h1{font-size:clamp(2.7rem,6.2vw,5.1rem);line-height:.92;margin-bottom:.75rem;color:#0a0908;font-weight:600;-webkit-text-stroke:1.5px #fff;paint-order:stroke fill}
-.subtitle{color:#14120c;font-size:clamp(1.05rem,1.5vw,1.2rem);line-height:1.5;margin:0 auto;max-width:34rem;text-wrap:pretty;font-weight:500;-webkit-text-stroke:.6px #fff;paint-order:stroke fill}
+.hero-content h1{font-size:clamp(2.7rem,6.2vw,5.1rem);line-height:.92;margin-bottom:.75rem;color:#0a0908;font-weight:600;-webkit-text-stroke:2.4px #fff;paint-order:stroke fill}
+.subtitle{color:#14120c;font-size:clamp(1.2rem,1.85vw,1.45rem);line-height:1.45;margin:0 auto;max-width:36rem;text-wrap:pretty;font-weight:500;-webkit-text-stroke:1.25px #fff;paint-order:stroke fill}
 .hero .btn-outline{background:var(--accent);color:#14120c;border-color:transparent;font-weight:600}
 .hero-ctas{display:flex;gap:1rem;flex-wrap:wrap;justify-content:center}
 .hero.bridge-lift .hero-copy{animation:none;transform:translateY(-120vh);opacity:1}
