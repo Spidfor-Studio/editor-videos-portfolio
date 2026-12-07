@@ -9,7 +9,7 @@ html.opening:not(.move-in):not(.entered) .header{transform:translateY(-120%);tra
 html.move-in .header,html.entered .header{transform:translateY(0);transition:transform var(--move)}
 .header .logo,.header .btn-whatsapp{pointer-events:auto}
 .logo{display:inline-flex;align-items:center;line-height:0;text-decoration:none;transition:opacity .35s var(--ease)}
-.logo img{height:40px;width:auto;display:block}
+.logo img{height:48px;width:auto;display:block}
 
 .dock{position:fixed;z-index:180;left:50%;bottom:calc(1.05rem + env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;align-items:center;gap:.1rem;max-width:calc(100vw - 1.4rem);padding:.32rem;border-radius:999px;background:rgba(244,242,238,.46);border:1px solid rgba(255,255,255,.62);box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 14px 36px rgba(0,0,0,.22);backdrop-filter:blur(22px) saturate(1.6);-webkit-backdrop-filter:blur(22px) saturate(1.6)}
 .dock-mark{position:absolute;z-index:0;top:.32rem;left:0;height:calc(100% - .64rem);border-radius:999px;background:#171614;box-shadow:0 8px 18px rgba(0,0,0,.22);transition:transform .7s cubic-bezier(.22,1,.3,1),width .7s cubic-bezier(.22,1,.3,1)}
@@ -126,7 +126,7 @@ html.move-in .projects-viewport,html.entered .projects-viewport{transform:none;t
 @media (max-width:768px){
   .header{padding:calc(.55rem + env(safe-area-inset-top)) 1rem .55rem}
   .btn-whatsapp{padding:.45rem .85rem;font-size:.82rem}
-  .logo img{height:32px}
+  .logo img{height:38px}
   .dock{max-width:calc(100vw - 1rem)}
   .dock a{padding:.48rem .58rem;font-size:.74rem;gap:.28rem}
   .dock a svg{width:16px;height:16px}
