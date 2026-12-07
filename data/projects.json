@@ -13,20 +13,20 @@
     {
       "id": "02",
       "mostrarVideo": true,
-      "categoria": "Promocionales",
-      "titulo": "Maison D`emori",
-      "descripcion": "Video de presentacion de un nuevo proyecto, edicion centrada en llamar la atencion del publico y crear la sensacion de que algo increible está por llegar.",
-      "filtro": "promo",
-      "caracteristicas": ["audio", "texto"]
-    },
-    {
-      "id": "03",
-      "mostrarVideo": true,
       "categoria": "Shorts",
       "titulo": "Pieza Narrativa",
       "descripcion": "Edición en formato corto sobre material ya grabado. El corte ordena la historia sin alargar el video.",
       "filtro": "shorts",
       "caracteristicas": ["audio", "subtitulos"]
+    },
+    {
+      "id": "03",
+      "mostrarVideo": true,
+      "categoria": "Promocionales",
+      "titulo": "Maison D`emori",
+      "descripcion": "Video de presentacion de un nuevo proyecto, edicion centrada en llamar la atencion del publico y crear la sensacion de que algo increible está por llegar.",
+      "filtro": "promo",
+      "caracteristicas": ["audio", "texto"]
     },
     {
       "id": "04",
