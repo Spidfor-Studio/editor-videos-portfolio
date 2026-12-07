@@ -41,7 +41,11 @@
   function playBg() {
     if (!heroBg) return;
     heroBg.muted = true;
+    heroBg.defaultMuted = true;
+    heroBg.setAttribute('muted', '');
     heroBg.playsInline = true;
+    heroBg.preload = 'auto';
+    if (heroBg.readyState < 2) return;
     var attempt = heroBg.play();
     if (attempt && attempt.catch) attempt.catch(function () {});
   }
