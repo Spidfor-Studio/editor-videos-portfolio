@@ -388,10 +388,10 @@ function bindProjectScroller(stage, track) {
     if (window.innerWidth >= 768) return;
     const dx = e.touches[0].clientX - startX;
     const dy = e.touches[0].clientY - startY;
-    const onSheet = startTarget && startTarget.closest && startTarget.closest('.slide-sheet');
-    const open = onSheet && onSheet.closest('.details-open');
+    const onBox = startTarget && startTarget.closest && startTarget.closest('.proj-desc-box');
+    const open = onBox && onBox.closest('.details-open');
     if (open && Math.abs(dy) > Math.abs(dx)) return;
-    if (!onSheet) return;
+    if (!onBox) return;
     if (e.cancelable) e.preventDefault();
   }, { passive: false });
   stage.addEventListener('touchend', (e) => {
@@ -400,7 +400,7 @@ function bindProjectScroller(stage, track) {
     const { pos } = metrics();
     const index = Math.round(pos);
     const current = slides()[index];
-    const onSheet = startTarget && startTarget.closest && startTarget.closest('.slide-sheet');
+    const onBox = startTarget && startTarget.closest && startTarget.closest('.proj-desc-box');
     if (window.innerWidth < 768 && Math.abs(dx) < 18 && Math.abs(dy) < 18 && startTarget && startTarget.closest) {
       const media = startTarget.closest('.slide-media');
       const slide = media && media.closest('.project-slide');
@@ -411,7 +411,7 @@ function bindProjectScroller(stage, track) {
         return;
       }
     }
-    if (window.innerWidth < 768 && current && onSheet) {
+    if (window.innerWidth < 768 && current && onBox) {
       if (current.classList.contains('details-open') && dy > 56 && Math.abs(dy) > Math.abs(dx)) {
         current.classList.remove('details-open');
         return;
@@ -432,7 +432,7 @@ function bindProjectScroller(stage, track) {
   }, { passive: true });
 
   track.addEventListener('click', (e) => {
-    if (window.innerWidth < 768 && e.target.closest && e.target.closest('.slide-copy')) {
+    if (window.innerWidth < 768 && e.target.closest && e.target.closest('.proj-desc-box')) {
       if (e.target.closest('a')) return;
       const slide = e.target.closest('.project-slide');
       if (slide && slide.classList.contains('is-current')) slide.classList.toggle('details-open');

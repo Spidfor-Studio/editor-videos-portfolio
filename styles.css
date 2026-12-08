@@ -165,7 +165,7 @@ html.move-in .projects-viewport,html.entered .projects-viewport{transform:none;t
   .project-slide.is-current .slide-copy{visibility:hidden;pointer-events:none}
   html[data-tone="proyectos"] .project-slide.is-current .slide-copy{visibility:visible}
   .slide-sheet{pointer-events:none}
-  html[data-tone="proyectos"] .slide-sheet{pointer-events:auto}
+  html[data-tone="proyectos"] .proj-desc-box{pointer-events:auto}
   .project-slide.details-open .slide-sheet{transform:translateY(0)}
   .proj-num{display:none}
   .proj-desc-box{max-height:none;background:rgba(244,242,238,.86)}
