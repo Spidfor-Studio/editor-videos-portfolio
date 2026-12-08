@@ -14,8 +14,8 @@
       "id": "02",
       "mostrarVideo": true,
       "categoria": "Shorts",
-      "titulo": "Pieza Narrativa",
-      "descripcion": "Edición en formato corto sobre material ya grabado. El corte ordena la historia sin alargar el video.",
+      "titulo": "Video publicitario",
+      "descripcion": "Edicón de formato corto realizado para una marca de abogacía, contenido enfocado en transmitir la profecionalidad y comunicar confianza y seguridad.",
       "filtro": "shorts",
       "caracteristicas": ["audio", "subtitulos"]
     },
