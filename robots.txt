@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://spidfor-studio.github.io/editor-videos-portfolio/sitemap.xml
