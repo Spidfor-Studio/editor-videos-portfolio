@@ -1,5 +1,5 @@
 {
-  "instrucciones": "En cada proyecto, caracteristicas decide los iconos. Nombres exactos: audio, texto, subtitulos. mostrarVideo en true enseña el video; en false deja el mismo cuadro, pero en negro, y se puede seguir ampliando. Para el boton del canal, agrega canal con url. El texto del boton es canal.nombre. Si lo dejas vacio, se usa el usuario del enlace, por ejemplo @cuenta.",
+  "instrucciones": "En cada proyecto, caracteristicas decide los iconos. Nombres exactos: musica, texto, subtitulos, animaciones, efectos de sonido. mostrarVideo en true enseña el video; en false deja el mismo cuadro, pero en negro, y se puede seguir ampliando. Para el boton del canal, agrega canal con url. El texto del boton es canal.nombre. Si lo dejas vacio, se usa el usuario del enlace, por ejemplo @cuenta.",
   "proyectos": [
     {
       "id": "01",
@@ -8,7 +8,7 @@
       "titulo": "Reel Dinámico de Video Podcast",
       "descripcion": "Edición de un video corto a partir de un podcast completo, busqueda y selección de los momentos mas destacado.",
       "filtro": "shorts",
-      "caracteristicas": ["audio", "texto", "subtitulos"]
+      "caracteristicas": ["musica", "texto", "subtitulos"]
     },
     {
       "id": "02",
@@ -17,7 +17,7 @@
       "titulo": "Video publicitario",
       "descripcion": "Edicón de formato corto realizado para una marca de abogacía, contenido enfocado en transmitir la profecionalidad y comunicar confianza y seguridad.",
       "filtro": "shorts",
-      "caracteristicas": ["audio", "subtitulos"]
+      "caracteristicas": ["musica", "subtitulos"]
     },
     {
       "id": "03",
@@ -26,7 +26,7 @@
       "titulo": "Maison D`emori",
       "descripcion": "Video de presentacion de un nuevo proyecto, edicion centrada en llamar la atencion del publico y crear la sensacion de que algo increible está por llegar.",
       "filtro": "promo",
-      "caracteristicas": ["audio", "texto"]
+      "caracteristicas": ["musica", "texto"]
     },
     {
       "id": "04",
@@ -44,7 +44,7 @@
       "titulo": "Motivación",
       "descripcion": "Video mostivador con estilo reflexibo y relajante, enfocado en enfatizar el mensaje transmitido.",
       "filtro": "shorts",
-      "caracteristicas": ["texto", "subtitulos", "audio"],
+      "caracteristicas": ["texto", "subtitulos", "musica"],
       "canal": {
         "nombre": "@acj.poder.sin.lim",
         "url": "https://www.tiktok.com/@acj.poder.sin.lim?_r=1&_t=ZS-9BpIIk5kI8m"
@@ -57,7 +57,7 @@
       "titulo": "Motivación",
       "descripcion": "Video mostivador con estilo reflexibo y relajante, enfocado en enfatizar el mensaje transmitido....",
       "filtro": "shorts",
-      "caracteristicas": ["texto", "subtitulos", "audio"],
+      "caracteristicas": ["texto", "subtitulos", "musica"],
       "canal": {
         "nombre": "@acj.poder.sin.lim",
         "url": "https://www.tiktok.com/@acj.poder.sin.lim?_r=1&_t=ZS-9BpIIk5kI8m"

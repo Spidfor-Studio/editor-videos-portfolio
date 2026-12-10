@@ -497,21 +497,29 @@ function bindProjectScroller(stage, track) {
 
 
 const TRAITS = {
-  audio: ['Audio', '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4M8 7v10M12 4v16M16 7v10M20 10v4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>'],
+  musica: ['Música', '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 17.4V6.2l8.5-1.8v10.6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="7.2" cy="17.4" r="2.1" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="15.7" cy="15" r="2.1" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>'],
   texto: ['Texto', '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6h14M12 6v12M8.5 18h7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>'],
-  subtitulos: ['Subtítulos', '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="14" rx="2.2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M7 11.2h5.5M7 15h10" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>']
+  subtitulos: ['Subtítulos', '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="14" rx="2.2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M7 11.2h5.5M7 15h10" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>'],
+  animaciones: ['Animaciones', '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="11" height="11" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M8.5 16v1.2A1.8 1.8 0 0 0 10.3 19h7.4a1.8 1.8 0 0 0 1.8-1.8V9.8A1.8 1.8 0 0 0 17.7 8H16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>'],
+  'efectos de sonido': ['Efectos de sonido', '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10.2v3.6h2.8L11 17.4V6.6L6.8 10.2H4z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M14 9.2a3.8 3.8 0 0 1 0 5.6M16.4 7a6.4 6.4 0 0 1 0 10" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>']
 };
 
 function traitsHtml(list) {
   if (!Array.isArray(list) || !list.length) return '';
+  const alias = {
+    audio: 'musica',
+    animacion: 'animaciones',
+    efectos: 'efectos de sonido',
+    'efecto de sonido': 'efectos de sonido'
+  };
   const seen = {};
   const items = [];
   list.forEach((name) => {
     const key = String(name || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim();
-    const alias = key;
-    if (!TRAITS[alias] || seen[alias]) return;
-    seen[alias] = true;
-    const pair = TRAITS[alias];
+    const id = alias[key] || key;
+    if (!TRAITS[id] || seen[id]) return;
+    seen[id] = true;
+    const pair = TRAITS[id];
     items.push('<span class="trait" title="' + pair[0] + '">' + pair[1] + '</span>');
   });
   if (!items.length) return '';
