@@ -8,7 +8,7 @@
       "titulo": "Reel Dinámico de Video Podcast",
       "descripcion": "Edición de un video corto a partir de un podcast completo, busqueda y selección de los momentos mas destacado.",
       "filtro": "shorts",
-      "caracteristicas": ["musica", "texto", "subtitulos", "efectos de sonido"]
+      "caracteristicas": ["musica", "texto", "subtitulos", "efectos de sonido", "animaciones"]
     },
     {
       "id": "02",
@@ -57,7 +57,7 @@
       "titulo": "Motivación",
       "descripcion": "Video mostivador con estilo reflexibo y relajante, enfocado en enfatizar el mensaje transmitido....",
       "filtro": "shorts",
-      "caracteristicas": ["texto", "subtitulos", "musica"],
+      "caracteristicas": ["texto", "subtitulos", "musica", "animaciones", ],
       "canal": {
         "nombre": "@acj.poder.sin.lim",
         "url": "https://www.tiktok.com/@acj.poder.sin.lim?_r=1&_t=ZS-9BpIIk5kI8m"
