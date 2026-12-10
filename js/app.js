@@ -373,6 +373,26 @@ function bindProjectScroller(stage, track) {
   (panel || window).addEventListener('scroll', onScroll, { passive: true });
   window.addEventListener('resize', request);
 
+  const pointIn = (el, x, y) => {
+    if (!el) return false;
+    const r = el.getBoundingClientRect();
+    return x >= r.left && x <= r.right && y >= r.top && y <= r.bottom;
+  };
+  const mediaAt = (x, y) => {
+    const ordered = nodes
+      .map((node, i) => ({ node, i, z: Number(node.slide.style.zIndex) || 0 }))
+      .sort((a, b) => b.z - a.z);
+    for (let n = 0; n < ordered.length; n++) {
+      const item = ordered[n];
+      const el = item.node.media;
+      if (!el || item.node.slide.style.visibility === 'hidden') continue;
+      const r = el.getBoundingClientRect();
+      if (r.width < 8 || r.height < 8) continue;
+      if (x >= r.left && x <= r.right && y >= r.top && y <= r.bottom) return item;
+    }
+    return null;
+  };
+
   let startX = 0;
   let startY = 0;
   let startTarget = null;
@@ -400,14 +420,22 @@ function bindProjectScroller(stage, track) {
     const { pos } = metrics();
     const index = Math.round(pos);
     const current = slides()[index];
-    const onBox = startTarget && startTarget.closest && startTarget.closest('.proj-desc-box');
-    if (window.innerWidth < 768 && Math.abs(dx) < 18 && Math.abs(dy) < 18 && startTarget && startTarget.closest) {
-      const media = startTarget.closest('.slide-media');
-      const slide = media && media.closest('.project-slide');
-      const tapped = slide ? slides().indexOf(slide) : -1;
-      if (tapped >= 0 && tapped !== index) {
-        slides().forEach((item) => item.classList.remove('details-open'));
-        snapTo(tapped);
+    const x = e.changedTouches[0].clientX;
+    const y = e.changedTouches[0].clientY;
+    const box = current && current.querySelector('.proj-desc-box');
+    const onBox = (startTarget && startTarget.closest && startTarget.closest('.proj-desc-box')) || pointIn(box, x, y);
+    if (window.innerWidth < 768 && Math.abs(dx) < 22 && Math.abs(dy) < 22 && !onBox) {
+      const hit = mediaAt(x, y);
+      if (hit) {
+        if (e.cancelable) e.preventDefault();
+        if (hit.i !== index) {
+          slides().forEach((item) => item.classList.remove('details-open'));
+          snapTo(hit.i);
+          return;
+        }
+        if (hit.node.media) {
+          hit.node.media.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, clientX: x, clientY: y }));
+        }
         return;
       }
     }
@@ -424,7 +452,7 @@ function bindProjectScroller(stage, track) {
     if (Math.abs(dx) < 42 || Math.abs(dx) < Math.abs(dy)) return;
     slides().forEach((slide) => slide.classList.remove('details-open'));
     snapTo(index + (dx < 0 ? 1 : -1));
-  }, { passive: true });
+  }, { passive: false });
 
   stage.addEventListener('wheel', () => {
     cancelAnimationFrame(snapAnim);
