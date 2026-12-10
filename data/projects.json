@@ -57,7 +57,7 @@
       "titulo": "Motivación",
       "descripcion": "Video mostivador con estilo reflexibo y relajante, enfocado en enfatizar el mensaje transmitido....",
       "filtro": "shorts",
-      "caracteristicas": ["texto", "subtitulos", "musica", "animaciones", ],
+      "caracteristicas": ["texto", "subtitulos", "musica", "animaciones"],
       "canal": {
         "nombre": "@acj.poder.sin.lim",
         "url": "https://www.tiktok.com/@acj.poder.sin.lim?_r=1&_t=ZS-9BpIIk5kI8m"
