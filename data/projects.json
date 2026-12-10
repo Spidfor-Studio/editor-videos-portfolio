@@ -32,10 +32,10 @@
       "id": "04",
       "mostrarVideo": true,
       "categoria": "Shorts / Reels",
-      "titulo": "Serie de Reels",
-      "descripcion": "Serie de videos cortos con el mismo ritmo y tratamiento. Editados a partir del material enviado, listos para publicar.",
+      "titulo": "Video podcast",
+      "descripcion": "Fragmento de podcast seleccionado para dar origen a nuevo contenido de formato corto, acompañado con subtitulos dinamicos y elementos que complementan el mensaje.",
       "filtro": "shorts",
-      "caracteristicas": ["texto", "subtitulos"]
+      "caracteristicas": ["texto", "subtitulos", "efectos de sonido", "musica"]
     },
     {
       "id": "05",
@@ -55,7 +55,7 @@
       "mostrarVideo": true,
       "categoria": "Shorts",
       "titulo": "Motivación",
-      "descripcion": "Video mostivador con estilo reflexibo y relajante, enfocado en enfatizar el mensaje transmitido....",
+      "descripcion": "Acompañado de subtitulos dinamicos y videos de fondo que enfatisan el estilo del video y mantienen un estilo limpio que acompaña la intención refelxiva.",
       "filtro": "shorts",
       "caracteristicas": ["texto", "subtitulos", "musica", "animaciones"],
       "canal": {
