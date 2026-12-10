@@ -8,7 +8,7 @@
       "titulo": "Reel Dinámico de Video Podcast",
       "descripcion": "Edición de un video corto a partir de un podcast completo, busqueda y selección de los momentos mas destacado.",
       "filtro": "shorts",
-      "caracteristicas": ["musica", "texto", "subtitulos"]
+      "caracteristicas": ["musica", "texto", "subtitulos", "efectos de sonido"]
     },
     {
       "id": "02",
