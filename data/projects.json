@@ -1,12 +1,12 @@
 {
-  "instrucciones": "En cada proyecto, caracteristicas decide los iconos. Nombres exactos: musica, texto, subtitulos, animaciones, efectos de sonido. mostrarVideo en true enseña el video; en false deja el mismo cuadro, pero en negro, y se puede seguir ampliando. Para el boton del canal, agrega canal con url. El texto del boton es canal.nombre. Si lo dejas vacio, se usa el usuario del enlace, por ejemplo @cuenta.",
+  "instrucciones": "En cada proyecto, caracteristicas decide los iconos. Nombres exactos: musica, texto, subtitulos, animaciones, efectos de sonido. mostrarVideo en true enseña el video; en false deja el mismo cuadro, pero en negro, y se puede seguir ampliando. Para el botón del canal, agrega canal con url. El texto del botón es canal.nombre. Si lo dejas vacío, se usa el usuario del enlace, por ejemplo @cuenta.",
   "proyectos": [
     {
       "id": "01",
       "mostrarVideo": true,
       "categoria": "Shorts / Podcast",
       "titulo": "Reel Dinámico de Video Podcast",
-      "descripcion": "Edición de un video corto a partir de un podcast completo, busqueda y selección de los momentos mas destacado.",
+      "descripcion": "Edición de un video corto a partir de un podcast completo, búsqueda y selección de los momentos más destacados.",
       "filtro": "shorts",
       "caracteristicas": ["musica", "texto", "subtitulos", "efectos de sonido", "animaciones"]
     },
@@ -14,50 +14,50 @@
       "id": "02",
       "mostrarVideo": true,
       "categoria": "Shorts",
-      "titulo": "Video publicitario",
-      "descripcion": "Edicón de formato corto realizado para una marca de abogacía, contenido enfocado en transmitir la profecionalidad y comunicar confianza y seguridad.",
-      "filtro": "shorts",
-      "caracteristicas": ["musica", "subtitulos"]
-    },
-    {
-      "id": "03",
-      "mostrarVideo": true,
-      "categoria": "Promocionales",
-      "titulo": "Maison D`emori",
-      "descripcion": "Video de presentacion de un nuevo proyecto, edicion centrada en llamar la atencion del publico y crear la sensacion de que algo increible está por llegar.",
-      "filtro": "promo",
-      "caracteristicas": ["musica", "texto"]
-    },
-    {
-      "id": "04",
-      "mostrarVideo": true,
-      "categoria": "Shorts / Reels",
-      "titulo": "Video podcast",
-      "descripcion": "Fragmento de podcast seleccionado para dar origen a nuevo contenido de formato corto, acompañado con subtitulos dinamicos y elementos que complementan el mensaje.",
-      "filtro": "shorts",
-      "caracteristicas": ["texto", "subtitulos", "efectos de sonido", "musica"]
-    },
-    {
-      "id": "05",
-      "mostrarVideo": true,
-      "categoria": "Shorts",
       "titulo": "Motivación",
-      "descripcion": "Video mostivador con estilo reflexibo y relajante, enfocado en enfatizar el mensaje transmitido.",
+      "descripcion": "Acompañado de subtítulos dinámicos y videos de fondo que enfatizan el estilo del video y mantienen un estilo limpio que acompaña la intención reflexiva.",
       "filtro": "shorts",
-      "caracteristicas": ["texto", "subtitulos", "musica"],
+      "caracteristicas": ["texto", "subtitulos", "musica", "animaciones"],
       "canal": {
         "nombre": "@acj.poder.sin.lim",
         "url": "https://www.tiktok.com/@acj.poder.sin.lim?_r=1&_t=ZS-9BpIIk5kI8m"
       }
     },
     {
+      "id": "03",
+      "mostrarVideo": true,
+      "categoria": "Shorts",
+      "titulo": "Video publicitario",
+      "descripcion": "Edición de formato corto realizada para una marca de abogacía, contenido enfocado en transmitir profesionalidad y comunicar confianza y seguridad.",
+      "filtro": "shorts",
+      "caracteristicas": ["musica", "subtitulos"]
+    },
+    {
+      "id": "04",
+      "mostrarVideo": true,
+      "categoria": "Promocionales",
+      "titulo": "Maison D'emori",
+      "descripcion": "Video de presentación de un nuevo proyecto, edición centrada en llamar la atención del público y crear la sensación de que algo increíble está por llegar.",
+      "filtro": "promo",
+      "caracteristicas": ["musica", "texto"]
+    },
+    {
+      "id": "05",
+      "mostrarVideo": true,
+      "categoria": "Shorts / Reels",
+      "titulo": "Video podcast",
+      "descripcion": "Fragmento de podcast seleccionado para dar origen a nuevo contenido de formato corto, acompañado con subtítulos dinámicos y elementos que complementan el mensaje.",
+      "filtro": "shorts",
+      "caracteristicas": ["texto", "subtitulos", "efectos de sonido", "musica"]
+    },
+    {
       "id": "06",
       "mostrarVideo": true,
       "categoria": "Shorts",
       "titulo": "Motivación",
-      "descripcion": "Acompañado de subtitulos dinamicos y videos de fondo que enfatisan el estilo del video y mantienen un estilo limpio que acompaña la intención refelxiva.",
+      "descripcion": "Video motivador con estilo reflexivo y relajante, enfocado en enfatizar el mensaje transmitido.",
       "filtro": "shorts",
-      "caracteristicas": ["texto", "subtitulos", "musica", "animaciones"],
+      "caracteristicas": ["texto", "subtitulos", "musica"],
       "canal": {
         "nombre": "@acj.poder.sin.lim",
         "url": "https://www.tiktok.com/@acj.poder.sin.lim?_r=1&_t=ZS-9BpIIk5kI8m"
